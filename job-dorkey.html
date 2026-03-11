@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Dorkey</title>
+<link rel="stylesheet" href="css/main.css">
+<script src="js/main.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="badge">Google Dork Generator</div>
+  <h1>Job <span class="accent">Dorkey</span></h1>
+  <p class="subtitle" id="count-label">Loading platforms...</p>
+</header>
+
+<main>
+
+  <!-- BUILDER -->
+  <div class="builder">
+    <div class="builder-label">⚙ Customize your search</div>
+
+    <div class="builder-grid">
+
+      <!-- Role -->
+      <div class="field-group">
+        <label>Role / Job Title</label>
+        <input type="text" id="inp-role" placeholder="e.g. content writer" value="writer" oninput="rebuild()">
+        <div class="chips-row">
+          <span class="chip-label">Quick:</span>
+          <button class="chip" onclick="setRole('content writer')">content writer</button>
+          <button class="chip" onclick="setRole('copywriter')">copywriter</button>
+          <button class="chip" onclick="setRole('technical writer')">technical writer</button>
+          <button class="chip" onclick="setRole('UX writer')">UX writer</button>
+          <button class="chip" onclick="setRole('SEO writer')">SEO writer</button>
+          <button class="chip" onclick="setRole('editor')">editor</button>
+        </div>
+      </div>
+
+      <!-- Location -->
+      <div class="field-group">
+        <label>Location</label>
+        <!-- Remote: always on, locked -->
+        <div class="remote-pill">
+          <span class="remote-lock">🔒</span> Remote
+          <span class="remote-always">always on</span>
+        </div>
+        <!-- Optional refinement -->
+        <div style="font-size:10px; color:var(--muted); letter-spacing:1px; text-transform:uppercase; margin: 10px 0 6px;">+ Refine by</div>
+        <div class="loc-toggle" id="loc-toggle">
+          <button class="active" onclick="setLocType('country')">Country</button>
+          <button onclick="setLocType('continent')">Continent</button>
+        </div>
+        <select id="loc-country" onchange="rebuild()">
+          <optgroup label="Western Europe">
+            <option value="Germany">🇩🇪 Germany</option>
+            <option value="Netherlands">🇳🇱 Netherlands</option>
+            <option value="UK">🇬🇧 UK</option>
+            <option value="France">🇫🇷 France</option>
+            <option value="Spain">🇪🇸 Spain</option>
+            <option value="Italy">🇮🇹 Italy</option>
+            <option value="Belgium">🇧🇪 Belgium</option>
+            <option value="Switzerland">🇨🇭 Switzerland</option>
+            <option value="Austria">🇦🇹 Austria</option>
+            <option value="Ireland">🇮🇪 Ireland</option>
+            <option value="Portugal">🇵🇹 Portugal</option>
+          </optgroup>
+          <optgroup label="Northern Europe">
+            <option value="Sweden">🇸🇪 Sweden</option>
+            <option value="Denmark">🇩🇰 Denmark</option>
+            <option value="Finland">🇫🇮 Finland</option>
+            <option value="Norway">🇳🇴 Norway</option>
+          </optgroup>
+          <optgroup label="Central / Eastern Europe">
+            <option value="Poland">🇵🇱 Poland</option>
+            <option value="Czech Republic">🇨🇿 Czech Republic</option>
+            <option value="Romania">🇷🇴 Romania</option>
+            <option value="Hungary">🇭🇺 Hungary</option>
+            <option value="Croatia">🇭🇷 Croatia</option>
+          </optgroup>
+          <optgroup label="Regions">
+            <option value="EMEA">EMEA (region)</option>
+            <option value="Europe">Europe (generic)</option>
+          </optgroup>
+        </select>
+        <select id="loc-continent" class="hidden" onchange="rebuild()">
+          <option value="Europe">🌍 Europe</option>
+          <option value="USA">🇺🇸 USA</option>
+          <option value="North America">🌎 North America</option>
+          <option value="Asia">🌏 Asia</option>
+          <option value="Oceania">🌐 Oceania</option>
+        </select>
+      </div>
+
+      <!-- Date -->
+      <div class="field-group">
+        <label>Published after</label>
+        <input type="date" id="inp-date" value="2026-03-01" oninput="rebuild()">
+        <div class="chips-row" style="margin-top:9px;">
+          <span class="chip-label">Quick:</span>
+          <button class="chip" onclick="setDate(7)">7d</button>
+          <button class="chip" onclick="setDate(14)">14d</button>
+          <button class="chip" onclick="setDate(30)">30d</button>
+          <button class="chip" onclick="setDate(90)">90d</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Preview -->
+    <div class="preview-wrap">
+      <div class="preview-label">↳ Mega Dork Preview (all platforms combined)</div>
+      <code id="preview-text"></code>
+    </div>
+
+    <div class="builder-actions">
+      <button class="btn-primary" onclick="searchMega()">↗ Search All Platforms</button>
+      <button class="btn-secondary" id="copy-mega-btn" onclick="copyMega()">⎘ Copy Mega Dork</button>
+      <button class="btn-secondary" onclick="flashAll()">↻ Refresh All Dorks</button>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs" id="tabs"></div>
+
+  <!-- SECTIONS -->
+  <div id="sections"></div>
+
+  <!-- TIPS -->
+  <div class="tips">
+    <div class="tips-label">Pro Tips</div>
+    <div>• <span>Use <strong>Continent</strong> to search by macro-area: Europe, USA, North America, Asia, Oceania</span></div>
+    <div>• <span>All dorks update live as you type — no need to click "Refresh"</span></div>
+    <div>• <span>Use Google Search Tools → <strong>"Past month"</strong> as fallback if <code>after:</code> isn't filtering</span></div>
+    <div>• <span>The mega dork may exceed Google's URL length — split into 2–3 chunks if results look off</span></div>
+    <div>• <span>Works fully offline — all logic is embedded in this HTML file</span></div>
+  </div>
+
+</main>
+</body>
+</html>
